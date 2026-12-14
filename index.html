@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riduzione Plastica</title>
+</head>
+<body>
+  <h1>Stima plastica evitata</h1>
+  <label for="bottles">Borracce riutilizzabili al posto di bottiglie in PET:</label>
+  <input id="bottles" type="number" min="0" value="5" />
+  <button id="calc">Calcola</button>
+  <p id="result"></p>
+
+  <script>
+    const input = document.getElementById("bottles");
+    const btn = document.getElementById("calc");
+    const out = document.getElementById("result");
+
+    function update() {
+      const count = Math.max(0, Number(input.value) || 0);
+      const grams = count * 15; // stima media indicativa per bottiglia in PET
+      out.textContent = `Hai evitato circa ${grams} g di plastica PET.`;
+    }
+
+    btn.addEventListener("click", update);
+    update();
+  </script>
+</body>
+</html>
